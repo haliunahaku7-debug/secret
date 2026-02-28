@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gojo Oppa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(-45deg,#89f7fe,#66a6ff,#a1c4fd,#c2e9fb);
+  background-size:400% 400%;
+  animation:gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.15);
+  border-radius:25px;
+  padding:50px 30px;
+  text-align:center;
+  width:90%;
+  max-width:500px;
+  color:white;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  z-index:2;
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+#text{
+  font-size:1.2rem;
+  min-height:60px;
+  margin-bottom:20px;
+  transition:0.5s;
+}
+
+button,input{
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  margin:5px;
+}
+
+button{
+  background:white;
+  color:#3b82f6;
+  font-weight:600;
+  cursor:pointer;
+}
+
+input{
+  text-align:center;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+@media(max-width:500px){
+  h1{font-size:2.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Birthday Gojo Oppa❤️</h1>
+  <div id="text"></div>
+  <button onclick="burst()">Celebrate ❤️🎉</button>
+  <br>
+  <input type="password" id="secretInput" placeholder="Enter secret code">
+  <button onclick="checkSecret()">Unlock 🔐</button>
+  <div id="secretMessage" style="margin-top:15px;font-weight:bold;"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* Romantic auto messages */
+const messages=[
+"Meeting you  was the best part of my life.💙",
+"ILYSM ✨",
+];
+
+let i=0;
+const textEl=document.getElementById("text");
+
+function changeText(){
+  textEl.style.opacity=0;
+  setTimeout(()=>{
+    textEl.innerText=messages[i];
+    textEl.style.opacity=1;
+    i=(i+1)%messages.length;
+  },400);
+}
+changeText();
+setInterval(changeText,3000);
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+window.addEventListener("resize",()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+
+let confetti=[];
+
+function burst(){
+  for(let i=0;i<200;i++){
+    confetti.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      size:Math.random()*8+4,
+      speedX:(Math.random()-0.5)*10,
+      speedY:(Math.random()-0.5)*10,
+      color:`hsl(${Math.random()*360},70%,60%)`,
+      life:100
+    });
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach((c,index)=>{
+    c.x+=c.speedX;
+    c.y+=c.speedY;
+    c.life--;
+    ctx.fillStyle=c.color;
+    ctx.fillRect(c.x,c.y,c.size,c.size);
+    if(c.life<=0) confetti.splice(index,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* Floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💙";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+/* Secret system */
+let wrongAttempts=0;
+
+function checkSecret(){
+  const code=document.getElementById("secretInput").value;
+  const secret=document.getElementById("secretMessage");
+
+  if(code.toLowerCase()==="1110"){
+
+    document.body.style.background=
+      "linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#fcb69f)";
+    document.body.style.backgroundSize="400% 400%";
+    document.body.style.animation="gradientMove 8s ease infinite";
+
+    secret.innerHTML="💖 You unlocked my heart 💖";
+    burst();
+    showLoveExplosion();
+
+  }else{
+    wrongAttempts++;
+    secret.innerHTML="Wrong code 😜";
+
+    if(wrongAttempts>=3){
+      alert("😜 Aww Gojo oppa... 3 wrong tries! Think harder 💙");
+      wrongAttempts=0;
+    }
+  }
+}
+
+/* Fullscreen LOVE U SO MUCH 💕*/
+function showLoveExplosion(){
+  const container=document.createElement("div");
+  container.style.position="fixed";
+  container.style.top="0";
+  container.style.left="0";
+  container.style.width="100%";
+  container.style.height="100%";
+  container.style.display="flex";
+  container.style.flexWrap="wrap";
+  container.style.justifyContent="center";
+  container.style.alignItems="center";
+  container.style.zIndex="9999";
+  container.style.pointerEvents="none";
+
+  for(let i=0;i<60;i++){
+    const text=document.createElement("div");
+    text.innerHTML="LOVE U SO MUCH 💕";
+    text.style.fontSize=Math.random()*30+20+"px";
+    text.style.color=`hsl(${Math.random()*360},70%,60%)`;
+    text.style.margin="10px";
+    text.style.animation="pop 1.5s ease forwards";
+    container.appendChild(text);
+  }
+
+  document.body.appendChild(container);
+
+  setTimeout(()=>container.remove(),3000);
+}
+
+const style=document.createElement("style");
+style.innerHTML=`
+@keyframes pop{
+  0%{transform:scale(0);opacity:0;}
+  70%{transform:scale(1.2);}
+  100%{transform:scale(1);opacity:1;}
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
